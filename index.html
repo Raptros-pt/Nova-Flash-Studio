@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kakariko Village IRL | Interactive Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand">
+            <span class="triforce">▲</span> KAKARIKO IRL
+        </div>
+        <a href="#hire" class="nav-cta">Built by Nova Flash Studio</a>
+    </nav>
+
+    <main class="container" id="main-stage">
+        <section class="hero-grid">
+            <!-- Left Side: Interactive Controls -->
+            <div class="hero-content">
+                <div class="badge">LIVE FIELD REPORT // HYRULE</div>
+                <h1>You Could've Fooled Me.</h1>
+                <p>Spotted in the wild: Local Cuccos roaming free without a care in the world. Approach with extreme caution - ancient Hyrulean law strictly forbids provoking the flock.</p>
+
+                <!-- Interactive Rage Meter Box -->
+                <div class="cucco-panel">
+                    <div class="meter-header">
+                        <span>CUCCO AGGRESSION LEVEL</span>
+                        <span id="status-text" class="status-calm">PEACEFUL</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="rage-bar"></div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button id="poke-btn" class="btn-primary">🐔 Poke the Cucco</button>
+                        <button id="reset-btn" class="btn-secondary hidden">🌽 Offer Birdseed (Reset)</button>
+                    </div>
+                    <p id="warning-msg" class="warning-text"></p>
+                </div>
+            </div>
+
+            <!-- Right Side: Your Downloaded Short -->
+            <div class="video-showcase">
+                <div class="phone-frame" id="video-frame">
+                    <video src="yt-videos/Kakariko.mp4" autoplay loop muted playsinline controls></video>
+                    <div class="video-tag">RAW FOOTAGE // 0:15</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Swarm Overlay Triggered at 100% Rage -->
+    <div id="swarm-layer" class="swarm-layer"></div>
+
+    <!-- Nova Flash Studio Portfolio Funnel -->
+    <footer id="hire" class="studio-banner">
+        <div class="banner-inner">
+            <div>
+                <h3>Want a website with actual personality?</h3>
+                <p>Custom front-end design & interactive web experiences crafted by <strong>Nova Flash Studio</strong>.</p>
+            </div>
+            <a href="https://raptros-pt.github.io/Nova-Flash-Studio/" target="_blank" class="btn-gold">View Portfolio & Hire →</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
