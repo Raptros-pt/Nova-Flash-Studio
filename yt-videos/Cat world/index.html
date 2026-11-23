@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat's World — Community Cat Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation with Corner Paw Emblem -->
+  <header class="site-header">
+    <a href="#" class="brand-emblem">
+      <svg class="paw-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="17" cy="24" rx="5.5" ry="7.5" transform="rotate(-18 17 24)" />
+        <ellipse cx="28" cy="16" rx="5.5" ry="8" transform="rotate(-6 28 16)" />
+        <ellipse cx="40" cy="17" rx="5.5" ry="8" transform="rotate(10 40 17)" />
+        <ellipse cx="49" cy="26" rx="5" ry="7" transform="rotate(24 49 26)" />
+        <path d="M32 28c-9.5 0-16 6.8-16 13.8 0 4.5 3.6 7.7 8.4 7.7 3.1 0 5.1-1.3 7.6-1.3s4.5 1.3 7.6 1.3c4.8 0 8.4-3.2 8.4-7.7C48 34.8 41.5 28 32 28z" />
+      </svg>
+      <span class="brand-name">Cat's World</span>
+    </a>
+
+    <nav class="header-actions">
+      <a href="#photos-section" class="nav-link">Cat Photos</a>
+      <a href="#videos-section" class="nav-link">Cat Videos</a>
+      <span class="storage-pill" id="storageStatus" title="Add Cloudinary/Supabase keys in script.js for public cloud sync">
+        Local Preview Mode
+      </span>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="badge">Community Template</span>
+      <h1>Every Cat Deserves the Spotlight</h1>
+      <p>Upload your favorite feline snapshots or drop in a YouTube link. Add extra cards anytime whenever one gallery row isn't enough.</p>
+    </div>
+    <div class="hero-art">
+      <!-- Replace src with your cover illustration filename -->
+      <img src="assets/cats-world-cover.jpg" alt="Cat's World illustration" onerror="this.style.display='none'" />
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- PHOTO SECTION (4 Initial Boxes) -->
+    <section id="photos-section" class="gallery-section">
+      <div class="section-header">
+        <div>
+          <h2>Cat Photo Wall</h2>
+          <p class="section-sub">Click any empty slot to upload a photo (auto-compressed for fast loading).</p>
+        </div>
+        <span class="slot-counter" id="photoCounter">4 Slots</span>
+      </div>
+
+      <div class="card-grid" id="photoGrid"></div>
+
+      <!-- Add More Photos Controls + Dropdown -->
+      <div class="add-controls">
+        <div class="split-dropdown">
+          <button type="button" class="btn-add" data-type="photo" data-count="1">
+            + Add Photo Box
+          </button>
+          <button type="button" class="btn-dropdown-toggle" aria-label="More photo box options" data-menu="photoMenu">
+            ▾
+          </button>
+          <ul class="dropdown-menu" id="photoMenu">
+            <li><button type="button" data-type="photo" data-count="1">+ Add 1 Photo Box</button></li>
+            <li><button type="button" data-type="photo" data-count="2">+ Add 2 Photo Boxes</button></li>
+            <li><button type="button" data-type="photo" data-count="4">+ Add 4 Photo Boxes (Full Row)</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- VIDEO SECTION (4 Initial Boxes) -->
+    <section id="videos-section" class="gallery-section">
+      <div class="section-header">
+        <div>
+          <h2>YouTube Cat Theater</h2>
+          <p class="section-sub">Paste any YouTube or Shorts link to play inline or pop out into the miniplayer.</p>
+        </div>
+        <span class="slot-counter" id="videoCounter">4 Slots</span>
+      </div>
+
+      <div class="card-grid" id="videoGrid"></div>
+
+      <!-- Add More Videos Controls + Dropdown -->
+      <div class="add-controls">
+        <div class="split-dropdown">
+          <button type="button" class="btn-add" data-type="video" data-count="1">
+            + Add Video Box
+          </button>
+          <button type="button" class="btn-dropdown-toggle" aria-label="More video box options" data-menu="videoMenu">
+            ▾
+          </button>
+          <ul class="dropdown-menu" id="videoMenu">
+            <li><button type="button" data-type="video" data-count="1">+ Add 1 Video Box</button></li>
+            <li><button type="button" data-type="video" data-count="2">+ Add 2 Video Boxes</button></li>
+            <li><button type="button" data-type="video" data-count="4">+ Add 4 Video Boxes (Full Row)</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating YouTube Miniplayer -->
+  <aside class="miniplayer hidden" id="miniplayer">
+    <div class="miniplayer-bar">
+      <span id="miniplayerTitle">Cat's World Miniplayer</span>
+      <button type="button" id="closeMiniplayer" aria-label="Close miniplayer">✕</button>
+    </div>
+    <div class="miniplayer-frame" id="miniplayerFrame"></div>
+  </aside>
+
+  <!-- Hidden File Input for Photo Slots -->
+  <input type="file" id="hiddenPhotoInput" accept="image/*" hidden />
+
+  <script src="script.js"></script>
+</body>
+</html>
